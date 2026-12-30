@@ -1,0 +1,2487 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Jazmina</title>
+
+  <!-- Google Fonts: Playfair Display (Titles & Proposal), Courier Prime (Typewriter), Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <!-- Material Symbols Outlined for clean UI icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+
+  <style data-stitch-css-vh="bdf3f1c1c1122c4a===
+    /* ==========================================================================
+       1. DESIGN TOKENS &amp; BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FAF7F2;
+      --text-charcoal: #2C2C2C;
+      --text-muted: #6B6560;
+      --accent-terracotta: #C87D6B;
+      --accent-terracotta-text: #A45948;
+      --accent-terracotta-hover: #8F4B3B;
+      --accent-soft: rgba(200, 125, 107, 0.12);
+      --frame-white: #FFFFFF;
+      --shadow-ambient: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 20px 50px rgba(44, 44, 44, 0.09);
+
+      --font-display: &#39;Playfair Display&#39;, Georgia, serif;
+      --font-typewriter: &#39;Courier Prime&#39;, &#39;Courier New&#39;, monospace;
+      --font-ui: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. AMBIENT SLOW-MOVING GRADIENT BACKGROUND
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .ambient-orb--1 {
+      width: 56vw;
+      height: 56vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(200, 125, 107, 0.38) 0%, rgba(250, 247, 242, 0) 70%);
+      animation: ambientDrift1 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb--2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -16%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(226, 184, 155, 0.42) 0%, rgba(250, 247, 242, 0) 70%);
+      animation: ambientDrift2 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientDrift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8%, 10%) scale(1.08); }
+    }
+
+    @keyframes ambientDrift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-9%, -8%) scale(1.1); }
+    }
+
+    /* ==========================================================================
+       3. TOP PROGRESS BAR &amp; HEADER CONTROLS
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(44, 44, 44, 0.08);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-terracotta);
+      transition: width 0.6s var(--ease-out-expo);
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 36px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-chapter-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-terracotta);
+      opacity: 0.7;
+    }
+
+    .slide-chapter-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-charcoal);
+      opacity: 0.85;
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .audio-toggle:hover {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+    }
+
+    .audio-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .audio-toggle .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--accent-terracotta);
+    }
+
+    /* ==========================================================================
+       4. INTRO SCREEN (&#34;Before you scroll...&#34;)
+       ========================================================================== */
+    .intro-overlay {
+      position: relative;
+      z-index: 15;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px 64px;
+      animation: fadeSlideIn 0.8s var(--ease-out-expo) both;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(200, 125, 107, 0.18);
+      border-radius: 20px;
+      padding: 56px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .intro-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta-text);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .intro-eyebrow span {
+      display: block;
+    }
+
+    .intro-eyebrow .intro-name {
+      margin-top: 4px;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-charcoal);
+      margin-bottom: 16px;
+    }
+
+    .intro-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 36ch;
+      margin: 0 auto 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-terracotta-text);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(164, 89, 72, 0.28);
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-terracotta-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(200, 125, 107, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .intro-audio-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       5. SLIDESHOW STAGE (Slides 1-6 + Slide 7)
+       ========================================================================== */
+    .slideshow-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px 32px;
+    }
+
+    .slide-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* Photo Frame Container (Slides 1-6) */
+    .photo-stage {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      background: var(--frame-white);
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-ambient);
+      will-change: transform, opacity, filter;
+    }
+
+    .photo-viewport {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: #EFEAE2;
+      position: relative;
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      will-change: transform, clip-path, filter;
+    }
+
+    /* ==========================================================================
+       6. UNIQUE PHOTO ENTRANCE ANIMATIONS (Slides 1 to 6)
+       ========================================================================== */
+
+    /* Slide 1 (The Beginning): Soft Polaroid Drop &amp; Tilt */
+    @keyframes animSlide1Frame {
+      0% {
+        opacity: 0;
+        transform: scale(1.08) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+      }
+    }
+    .anim-slide-1 {
+      animation: animSlide1Frame 0.9s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 2 (The Good Times): Slide Up &amp; Unblur */
+    @keyframes animSlide2Frame {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+    .anim-slide-2 {
+      animation: animSlide2Frame 0.85s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 3 (The Challenges): Fade In + Ken Burns Slow Zoom-In */
+    @keyframes animSlide3Frame {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes animSlide3KenBurns {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.06);
+      }
+    }
+    .anim-slide-3 {
+      animation: animSlide3Frame 0.8s var(--ease-out-expo) forwards;
+    }
+    .anim-slide-3 .photo-img {
+      animation: animSlide3KenBurns 6s ease-out forwards;
+    }
+
+    /* Slide 4 (Honest Reflection): Horizontal Glide from Left */
+    @keyframes animSlide4Frame {
+      0% {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .anim-slide-4 {
+      animation: animSlide4Frame 0.85s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 5 (What Remained): Gentle Swing-In &amp; Pop */
+    @keyframes animSlide5Frame {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) rotate(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    .anim-slide-5 {
+      animation: animSlide5Frame 0.9s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 6 (Moving Forward): Cinematic Reveal Curtain */
+    @keyframes animSlide6Frame {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes animSlide6Curtain {
+      0% {
+        clip-path: inset(0 50% 0 50%);
+        filter: brightness(0.82);
+      }
+      100% {
+        clip-path: inset(0 0% 0 0%);
+        filter: brightness(1);
+      }
+    }
+    .anim-slide-6 {
+      animation: animSlide6Frame 0.8s var(--ease-out-expo) forwards;
+    }
+    .anim-slide-6 .photo-img {
+      animation: animSlide6Curtain 0.95s var(--ease-out-expo) forwards;
+    }
+
+    /* ==========================================================================
+       7. TYPEWRITER CAPTION BOX &amp; BLINKING CURSOR
+       ========================================================================== */
+    .caption-box {
+      width: 100%;
+      max-width: 600px;
+      min-height: 84px;
+      text-align: center;
+      padding: 8px 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .caption-text {
+      font-family: var(--font-typewriter);
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.65;
+      color: var(--text-charcoal);
+      text-wrap: pretty;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      font-weight: 400;
+      color: var(--accent-terracotta);
+      animation: cursorBlink 0.85s ease-in-out infinite;
+      transition: opacity 0.45s ease;
+    }
+
+    .typewriter-cursor.is-done {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .skip-hint {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.72;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .skip-hint:hover {
+      opacity: 1;
+      color: var(--accent-terracotta);
+    }
+
+    .skip-hint.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       8. FINAL PROPOSAL SLIDE (Slide 7) &amp; BLURRED COLLAGE
+       ========================================================================== */
+    .proposal-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 16px 0;
+    }
+
+    .blurred-collage {
+      position: absolute;
+      inset: -24px -32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      animation: collageFadeIn 1.2s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes collageFadeIn {
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 0.32; transform: scale(1); }
+    }
+
+    .blurred-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: blur(18px) saturate(1.05);
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(200, 125, 107, 0.2);
+      border-radius: 18px;
+      padding: clamp(28px, 5vw, 48px) clamp(24px, 5vw, 52px);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      animation: letterCardEnter 0.8s var(--ease-out-expo) both;
+    }
+
+    @keyframes letterCardEnter {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta-text);
+      margin-bottom: 22px;
+    }
+
+    .letter-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .letter-para {
+      font-family: var(--font-typewriter);
+      font-size: clamp(14.5px, 1.8vw, 16px);
+      line-height: 1.75;
+      color: var(--text-charcoal);
+      min-height: 1.75em;
+    }
+
+    .letter-question {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-charcoal);
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(200, 125, 107, 0.22);
+    }
+
+    .letter-skip-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* Proposal Action Buttons */
+    .proposal-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .proposal-actions.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.16);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Response Card after clicking one of the two buttons */
+    .response-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 125, 107, 0.3);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-ambient);
+      animation: fadeSlideIn 0.65s var(--ease-out-expo) both;
+    }
+
+    .response-card-text {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.5vw, 22px);
+      line-height: 1.5;
+      color: var(--text-charcoal);
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       9. BOTTOM NAVIGATION CONTROLS
+       ========================================================================== */
+    .nav-footer {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+      color: var(--accent-terracotta);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .nav-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(44, 44, 44, 0.18);
+      cursor: pointer;
+      transition: width 0.3s var(--ease-out-expo), background-color 0.3s ease;
+      padding: 0;
+    }
+
+    .nav-dot.is-active {
+      width: 22px;
+      background: var(--accent-terracotta);
+    }
+
+    /* Confetti / Floating Hearts Canvas */
+    .celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Mobile Tweaks */
+    @media (max-width: 640px) {
+      .intro-card {
+        padding: 40px 24px;
+      }
+      .photo-frame {
+        padding: 10px 10px 16px;
+      }
+      .blurred-collage {
+        inset: -12px -8px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+      .nav-btn-label {
+        display: none;
+      }
+      .nav-btn {
+        padding: 10px 12px;
+      }
+    }
+  ">
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-ivory: #FAF7F2;
+      --text-charcoal: #2C2C2C;
+      --text-muted: #6B6560;
+      --accent-terracotta: #C87D6B;
+      --accent-terracotta-text: #A45948;
+      --accent-terracotta-hover: #8F4B3B;
+      --accent-soft: rgba(200, 125, 107, 0.12);
+      --frame-white: #FFFFFF;
+      --shadow-ambient: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --shadow-card: 0 20px 50px rgba(44, 44, 44, 0.09);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-typewriter: 'Courier Prime', 'Courier New', monospace;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       2. AMBIENT SLOW-MOVING GRADIENT BACKGROUND
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      min-height: 1024px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+
+    .ambient-orb--1 {
+      width: 56vw;
+      height: 56vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -14%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(200, 125, 107, 0.38) 0%, rgba(250, 247, 242, 0) 70%);
+      animation: ambientDrift1 22s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb--2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -16%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(226, 184, 155, 0.42) 0%, rgba(250, 247, 242, 0) 70%);
+      animation: ambientDrift2 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientDrift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(8%, 10%) scale(1.08); }
+    }
+
+    @keyframes ambientDrift2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-9%, -8%) scale(1.1); }
+    }
+
+    /* ==========================================================================
+       3. TOP PROGRESS BAR & HEADER CONTROLS
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(44, 44, 44, 0.08);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-terracotta);
+      transition: width 0.6s var(--ease-out-expo);
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 36px;
+    }
+
+    .slide-counter {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-chapter-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-terracotta);
+      opacity: 0.7;
+    }
+
+    .slide-chapter-name {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-charcoal);
+      opacity: 0.85;
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .audio-toggle:hover {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+    }
+
+    .audio-toggle:active {
+      transform: scale(0.97);
+    }
+
+    .audio-toggle .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--accent-terracotta);
+    }
+
+    /* ==========================================================================
+       4. INTRO SCREEN ("Before you scroll...")
+       ========================================================================== */
+    .intro-overlay {
+      position: relative;
+      z-index: 15;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px 64px;
+      animation: fadeSlideIn 0.8s var(--ease-out-expo) both;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(200, 125, 107, 0.18);
+      border-radius: 20px;
+      padding: 56px 40px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .intro-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta-text);
+      margin-bottom: 18px;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-charcoal);
+      margin-bottom: 16px;
+    }
+
+    .intro-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 36ch;
+      margin: 0 auto 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-terracotta-text);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(164, 89, 72, 0.28);
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-terracotta-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(200, 125, 107, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .intro-audio-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       5. SLIDESHOW STAGE (Slides 1-6 + Slide 7)
+       ========================================================================== */
+    .slideshow-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px 32px;
+    }
+
+    .slide-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    /* Photo Frame Container (Slides 1-6) */
+    .photo-stage {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      background: var(--frame-white);
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-ambient);
+      will-change: transform, opacity, filter;
+    }
+
+    .photo-viewport {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: #EFEAE2;
+      position: relative;
+    }
+
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+      will-change: transform, clip-path, filter;
+    }
+
+    /* ==========================================================================
+       6. UNIQUE PHOTO ENTRANCE ANIMATIONS (Slides 1 to 6)
+       ========================================================================== */
+
+    /* Slide 1 (The Beginning): Soft Polaroid Drop & Tilt */
+    @keyframes animSlide1Frame {
+      0% {
+        opacity: 0;
+        transform: scale(1.08) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+      }
+    }
+    .anim-slide-1 {
+      animation: animSlide1Frame 0.9s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 2 (The Good Times): Slide Up & Unblur */
+    @keyframes animSlide2Frame {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+    .anim-slide-2 {
+      animation: animSlide2Frame 0.85s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 3 (The Challenges): Fade In + Ken Burns Slow Zoom-In */
+    @keyframes animSlide3Frame {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes animSlide3KenBurns {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.06);
+      }
+    }
+    .anim-slide-3 {
+      animation: animSlide3Frame 0.8s var(--ease-out-expo) forwards;
+    }
+    .anim-slide-3 .photo-img {
+      animation: animSlide3KenBurns 6s ease-out forwards;
+    }
+
+    /* Slide 4 (Honest Reflection): Horizontal Glide from Left */
+    @keyframes animSlide4Frame {
+      0% {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .anim-slide-4 {
+      animation: animSlide4Frame 0.85s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 5 (What Remained): Gentle Swing-In & Pop */
+    @keyframes animSlide5Frame {
+      0% {
+        opacity: 0;
+        transform: scale(0.9) rotate(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+    .anim-slide-5 {
+      animation: animSlide5Frame 0.9s var(--ease-out-expo) forwards;
+    }
+
+    /* Slide 6 (Moving Forward): Cinematic Reveal Curtain */
+    @keyframes animSlide6Frame {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes animSlide6Curtain {
+      0% {
+        clip-path: inset(0 50% 0 50%);
+        filter: brightness(0.82);
+      }
+      100% {
+        clip-path: inset(0 0% 0 0%);
+        filter: brightness(1);
+      }
+    }
+    .anim-slide-6 {
+      animation: animSlide6Frame 0.8s var(--ease-out-expo) forwards;
+    }
+    .anim-slide-6 .photo-img {
+      animation: animSlide6Curtain 0.95s var(--ease-out-expo) forwards;
+    }
+
+    /* ==========================================================================
+       7. TYPEWRITER CAPTION BOX & BLINKING CURSOR
+       ========================================================================== */
+    .caption-box {
+      width: 100%;
+      max-width: 600px;
+      min-height: 84px;
+      text-align: center;
+      padding: 8px 16px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .caption-text {
+      font-family: var(--font-typewriter);
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.65;
+      color: var(--text-charcoal);
+      text-wrap: pretty;
+    }
+
+    .typewriter-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      font-weight: 400;
+      color: var(--accent-terracotta);
+      animation: cursorBlink 0.85s ease-in-out infinite;
+      transition: opacity 0.45s ease;
+    }
+
+    .typewriter-cursor.is-done {
+      animation: none;
+      opacity: 0;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
+    }
+
+    .skip-hint {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      opacity: 0.72;
+      transition: opacity 0.25s ease, color 0.25s ease;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .skip-hint:hover {
+      opacity: 1;
+      color: var(--accent-terracotta);
+    }
+
+    .skip-hint.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       8. FINAL PROPOSAL SLIDE (Slide 7) & BLURRED COLLAGE
+       ========================================================================== */
+    .proposal-stage {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 16px 0;
+    }
+
+    .blurred-collage {
+      position: absolute;
+      inset: -24px -32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      animation: collageFadeIn 1.2s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes collageFadeIn {
+      0% { opacity: 0; transform: scale(0.97); }
+      100% { opacity: 0.32; transform: scale(1); }
+    }
+
+    .blurred-collage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: blur(18px) saturate(1.05);
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(200, 125, 107, 0.2);
+      border-radius: 18px;
+      padding: clamp(28px, 5vw, 48px) clamp(24px, 5vw, 52px);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      animation: letterCardEnter 0.8s var(--ease-out-expo) both;
+    }
+
+    @keyframes letterCardEnter {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta-text);
+      margin-bottom: 22px;
+    }
+
+    .letter-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .letter-para {
+      font-family: var(--font-typewriter);
+      font-size: clamp(14.5px, 1.8vw, 16px);
+      line-height: 1.75;
+      color: var(--text-charcoal);
+      min-height: 1.75em;
+    }
+
+    .letter-question {
+      font-family: var(--font-display);
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-charcoal);
+      margin-top: 8px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(200, 125, 107, 0.22);
+    }
+
+    .letter-skip-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    /* Proposal Action Buttons */
+    .proposal-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+
+    .proposal-actions.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.16);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Response Card after clicking one of the two buttons */
+    .response-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: #FFFFFF;
+      border: 1px solid rgba(200, 125, 107, 0.3);
+      border-radius: 16px;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-ambient);
+      animation: fadeSlideIn 0.65s var(--ease-out-expo) both;
+    }
+
+    .response-card-text {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.5vw, 22px);
+      line-height: 1.5;
+      color: var(--text-charcoal);
+    }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       9. BOTTOM NAVIGATION CONTROLS
+       ========================================================================== */
+    .nav-footer {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.14);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-charcoal);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-terracotta);
+      background: #FFFFFF;
+      color: var(--accent-terracotta);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-btn .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .nav-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(44, 44, 44, 0.18);
+      cursor: pointer;
+      transition: width 0.3s var(--ease-out-expo), background-color 0.3s ease;
+      padding: 0;
+    }
+
+    .nav-dot.is-active {
+      width: 22px;
+      background: var(--accent-terracotta);
+    }
+
+    /* Confetti / Floating Hearts Canvas */
+    .celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Mobile Tweaks */
+    @media (max-width: 640px) {
+      .intro-card {
+        padding: 40px 24px;
+      }
+      .photo-frame {
+        padding: 10px 10px 16px;
+      }
+      .blurred-collage {
+        inset: -12px -8px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+      .nav-btn-label {
+        display: none;
+      }
+      .nav-btn {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Progress Bar -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Warm Ambient Background Glow -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--1"></div>
+      <div class="ambient-orb ambient-orb--2"></div>
+    </div>
+
+    <!-- Top Bar: Slide Counter & Piano Audio Toggle -->
+    <header class="top-bar">
+      <div class="slide-meta" id="slideMeta" style="visibility: hidden;">
+        <span class="slide-counter" id="slideCounter">01 / 07</span>
+        <span class="slide-chapter-dot" aria-hidden="true"></span>
+        <span class="slide-chapter-name" id="slideChapterName">The Beginning</span>
+      </div>
+
+      <button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="Toggle background piano music">
+        <span class="material-symbols-outlined" id="audioIcon">volume_off</span>
+        <span id="audioLabel">Music Off</span>
+      </button>
+    </header>
+
+    <!-- ======================================================================
+         INTRO SCREEN ("Before you scroll...")
+         ====================================================================== -->
+    <main class="intro-overlay" id="introScreen">
+      <section class="intro-card" aria-labelledby="introTitle">
+        <p class="intro-eyebrow">
+          <span>For You</span>
+          <span class="intro-name">My Jazmina</span>
+        </p>
+        <h1 class="intro-title" id="introTitle">Before you scroll...</h1>
+        <p class="intro-subtitle">
+          I put together a few moments from our story—things I’ve been holding onto, and something I’ve been wanting to ask you.
+        </p>
+        <button type="button" class="btn-primary" id="openStoryBtn">
+          <span>Open Our Story</span>
+          <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+        </button>
+        <p class="intro-audio-note">
+          <span class="material-symbols-outlined" style="font-size: 15px; color: var(--accent-terracotta);">music_note</span>
+          <span>Tap the sound toggle above anytime for soft piano</span>
+        </p>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         SLIDESHOW STAGE (Slides 1-6 + Final Proposal Slide 7)
+         ====================================================================== -->
+    <main class="slideshow-stage" id="slideshowStage" hidden>
+      <!-- Photo Slides (1 to 6) -->
+      <section class="slide-content" id="photoSlideView" aria-live="polite">
+        <div class="photo-stage">
+          <figure class="photo-frame" id="photoFrame">
+            <div class="photo-viewport">
+              <img src alt class="photo-img" id="photoImg">
+            </div>
+          </figure>
+        </div>
+
+        <div class="caption-box" id="captionBox" title="Click to reveal full text">
+          <p class="caption-text">
+            <span id="captionTyped"></span><span class="typewriter-cursor" id="captionCursor">|</span>
+          </p>
+          <button type="button" class="skip-hint" id="skipCaptionBtn">
+            Skip typing
+          </button>
+        </div>
+      </section>
+
+      <!-- Final Proposal Slide (Slide 7) -->
+      <section class="proposal-stage" id="proposalSlideView" hidden aria-live="polite">
+        <!-- Soft blurred collage of the 6 previous photos glowing behind the letter -->
+        <div class="blurred-collage" id="blurredCollage" aria-hidden="true"></div>
+
+        <article class="letter-card" id="letterCard" title="Click to reveal full letter">
+          <p class="letter-eyebrow">A New Chapter</p>
+          <div class="letter-paragraphs" id="letterParagraphs">
+            <!-- Paragraphs populated & typed dynamically -->
+          </div>
+          <div class="letter-skip-row">
+            <button type="button" class="skip-hint" id="skipLetterBtn">
+              Skip typing
+            </button>
+          </div>
+        </article>
+
+        <!-- Interactive Response Button (fades in after final question mark) -->
+        <div class="proposal-actions" id="proposalActions">
+          <button type="button" class="btn-primary" id="btnYesChapter">
+            Yes, let&#39;s start a new chapter ❤️
+          </button>
+        </div>
+
+        <!-- Warm Response Card (shown after clicking either button) -->
+        <div class="response-card" id="responseCard" hidden>
+          <p class="response-card-text" id="responseCardText"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (Arrows + Dot Indicators) -->
+    <footer class="nav-footer" id="navFooter" style="visibility: hidden;">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous slide">
+        <span class="material-symbols-outlined">arrow_back</span>
+        <span class="nav-btn-label">Previous</span>
+      </button>
+
+      <div class="nav-dots" id="navDots" role="tablist" aria-label="Slide navigation">
+        <!-- Dots injected by JS -->
+      </div>
+
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Next slide">
+        <span class="nav-btn-label">Next</span>
+        <span class="material-symbols-outlined">arrow_forward</span>
+      </button>
+    </footer>
+
+    <!-- Particle Canvas for Heart / Confetti Burst -->
+    <canvas class="celebration-canvas" id="celebrationCanvas" hidden></canvas>
+  </div>
+
+  <script data-stitch-original-script="ea4d7d76885f410d===../../uploads/received_1925053448177377-9ca717.jpg|||86d8cd07f5e07421===../../uploads/received_980816578310797-157b4c.jpg|||7d43167c9cf7e7bd===../../uploads/messenger_creation_98beffc6-c8de-4826-a2-3e84b7.jpg|||99f3510bfc825277===../../uploads/messenger_creation_57352215-fa33-4cab-b1-6c8382.jpg|||b1b18c02812df962===../../uploads/screenshot_20261229-212948-bd6e53.jpg|||8605a51f56cd3a11===../../uploads/screenshot_20261229-212847-814dd2.jpg">
+    /* ==========================================================================
+       EASY PHOTO & COPY CUSTOMIZATION
+       Replace any `image` URL below with your own photo path or image URL!
+       ========================================================================== */
+    const SLIDES = [
+      {
+        id: 1,
+        chapter: "The Beginning",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrDDVyrJstQwDzGrOI9rGMStXAziA_0VI5lg7BXdYtuz9WX9CK7rV_JcPIGwJv7f0Xwx5pkckHq5R3umKeXvVwcXePC0E1VTx1NtjgTQH3j6G-Tjr0uRdCGwxUKb1gP0_4-eCB8HzQThcWhvPdOK1KsQhIqBMhChnGxzM819h_lh3YgAY8sJiM6UmdEcNxO7e63ziUwPdkeGkkEFlT5maiBBdfSDEzwq53FI8rtkbcxu49jMJVZidTIRNKU",
+        alt: "Smiling together on the ice skating rink",
+        animationClass: "anim-slide-1",
+        caption: "Where it all started—one of my favorite memories with you."
+      },
+      {
+        id: 2,
+        chapter: "The Good Times",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrDGrtHQP4Vw6QYqFD9zP5T4hgMhAa7PnnhF3eREyeLMD5_sAuI_iU4h3dcipIGrdkRPrxUL7rQ1pDR2ogdvoQBnJoBuFjGgEZ2OERL1-gKsgZWQRXXqj_mlz0TzlvG-coIE2k1siRtNNB9NK1XiGFkouZKjH80VBxF40DR-cC8BFFn8kr6yoQ26rh9nqx0vuUXMMeGVNut_HtlBJ30mXRjEd3qu5IdJRn_MmuSiM1oiDq564L__9Upt3w",
+        alt: "Playful skincare moment together at home",
+        animationClass: "anim-slide-2",
+        caption: "Even on ordinary days, being with you always felt special."
+      },
+      {
+        id: 3,
+        chapter: "The Challenges",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrA2ANkufIY6YnPg5QfF4WaBDm5BW6rw3hwUm6UEd5v3x6r_MsA9UsQTw30wqpaJ4US1K2YBAUpxHgUxBQCm-KPak-bLHcJlXS5rz63zjNOsEVcLXTdKKTbqk-0BT523tPdmsGN0FSeQ0zNnTalcIlqCrc0zQ3HXzIcGr21SwTTcb-eq9kwDURtQZ0JjjJwk1JrH3jqnwNTGp4CAcNyG1ysEd1MyxxvTUqSc_pcWOHeVVqWmB0NoCkwWeU8",
+        alt: "Mirror selfie together in black outfits",
+        animationClass: "anim-slide-3",
+        caption: "We’ve faced our share of storms and challenges along the way..."
+      },
+      {
+        id: 4,
+        chapter: "Honest Reflection",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrBL5_0hqzgHToIPGalhXUZmBMpeImmOX3V3c6yG8PN0M4ed55XfC5iEnTZIXlNlAk3-8fVduIbSAnKqNHvcHy6myopou5CqRkf6km7jjoiwQOS8a_w2zbvG8YvOUW_IE0iPX-b4YOjhF9viGUqGAlvEvmL1gv5PCYybn5VihCFyQW8if6wV0zagUFSf97_xyzREOTBm3WEJcaqaJ9f7vwy3T1vNpQxv5dghCIcWglL1JZc-Lr6JYzjz4w",
+        alt: "Quiet mirror moment sitting together",
+        animationClass: "anim-slide-4",
+        caption: "...and I know things weren't always easy for either of us."
+      },
+      {
+        id: 5,
+        chapter: "What Remained",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrB1AFeQU0tNTpl-WpIQfXT6IZd9W5VjPM_rPrmqHRCgR5zktWjU4BPP3A3TlgXv8LOr1hj2-64kR7VqbSaOEuZNtcCvyqDKZQ-yKbP3oYxiWvlbscj-ppy1PJLkVFX5ovsh6vxX9b5k3udEsUpG3pOrQlJDqnnoZXTQ4UdD4STNmV61ONN6uCaiaAUFXS8HuVA-GD9ltr1PiIRDwKEOKMBPZ9L_0W2XTuVFWLNda3mT0io7ehfuJeUIwQ",
+        alt: "Black and white heart-framed photo together",
+        animationClass: "anim-slide-5",
+        caption: "Through everything, my favorite part of every day was still you."
+      },
+      {
+        id: 6,
+        chapter: "Moving Forward",
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrBnrcyPS89FGLT9n13DyvQwLPH34PhakRbjT8A4_FTqxR2-4lSw-YXEbLSKrmHPhuUSENFGR21IQwvWK63ibJrPk-TB6TwnawkTRUEYeLfkR-3Infs65-e9IPf-re1XfcQVFJ4-RCmAqU-YAQ8rG6cVVzfQgvzn81cF0cSFeRJhfSB4-5F_Cgrsd4TBeT6uZ-1XQ4rLt1RN9BgYpBsTmU-Bv8XYf21jCFaUbrcMkMWu-x4FLQX5-n0Ians",
+        alt: "Dressed in white holding a bouquet of flowers together",
+        animationClass: "anim-slide-6",
+        caption: "I’ve learned from our past, and I want to grow forward—with you."
+      }
+    ];
+
+    // Final Proposal Letter (Slide 7) — typed paragraph by paragraph
+    const PROPOSAL_PARAGRAPHS = [
+      {
+        text: "I know we’ve faced a lot of challenges and things haven't always been easy between us.",
+        isQuestion: false
+      },
+      {
+        text: "Even with everything that happened, looking back at our journey only reminds me of how much you still mean to me.",
+        isQuestion: false
+      },
+      {
+        text: "I’m not asking to just go back to how things were—I want us to learn from the past and build something stronger.",
+        isQuestion: false
+      },
+      {
+        text: "Will you be my girlfriend again, and start a brand new chapter with me?",
+        isQuestion: true
+      }
+    ];
+
+    const TOTAL_SLIDES = SLIDES.length + 1; // 6 photo slides + 1 final proposal slide
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const introScreen = document.getElementById("introScreen");
+    const openStoryBtn = document.getElementById("openStoryBtn");
+    const slideshowStage = document.getElementById("slideshowStage");
+    const slideMeta = document.getElementById("slideMeta");
+    const slideCounter = document.getElementById("slideCounter");
+    const slideChapterName = document.getElementById("slideChapterName");
+    const progressFill = document.getElementById("progressFill");
+    const navFooter = document.getElementById("navFooter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navDots = document.getElementById("navDots");
+
+    const photoSlideView = document.getElementById("photoSlideView");
+    const photoFrame = document.getElementById("photoFrame");
+    const photoImg = document.getElementById("photoImg");
+    const captionBox = document.getElementById("captionBox");
+    const captionTyped = document.getElementById("captionTyped");
+    const captionCursor = document.getElementById("captionCursor");
+    const skipCaptionBtn = document.getElementById("skipCaptionBtn");
+
+    const proposalSlideView = document.getElementById("proposalSlideView");
+    const blurredCollage = document.getElementById("blurredCollage");
+    const letterCard = document.getElementById("letterCard");
+    const letterParagraphsEl = document.getElementById("letterParagraphs");
+    const skipLetterBtn = document.getElementById("skipLetterBtn");
+    const proposalActions = document.getElementById("proposalActions");
+    const btnYesChapter = document.getElementById("btnYesChapter");
+    const responseCard = document.getElementById("responseCard");
+    const responseCardText = document.getElementById("responseCardText");
+
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const audioIcon = document.getElementById("audioIcon");
+    const audioLabel = document.getElementById("audioLabel");
+    const celebrationCanvas = document.getElementById("celebrationCanvas");
+
+    /* ==========================================================================
+       STATE
+       ========================================================================== */
+    let hasStarted = false;
+    let currentIndex = 0; // 0..5 = photo slides, 6 = final proposal slide
+    let typingTimer = null;
+    let typingDelayTimer = null;
+    let isTyping = false;
+    let skipHandler = null;
+
+    /* ==========================================================================
+       "SWEET MOMENT" ROMANTIC PIANO BACKGROUND MUSIC (Web Audio API)
+       ========================================================================== */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let userMutedManually = false;
+    let chordInterval = null;
+
+    // Tender F-major / D-minor romantic ballad progression (4 bars)
+    const SWEET_MOMENT_BARS = [
+      {
+        // Fmaj7
+        arp: [174.61, 261.63, 329.63, 349.23, 440.00],
+        melody: [
+          { freq: 659.25, offset: 0.25, dur: 1.4 }, // E5
+          { freq: 587.33, offset: 1.75, dur: 0.9 }, // D5
+          { freq: 523.25, offset: 2.65, dur: 1.2 }  // C5
+        ]
+      },
+      {
+        // C/E
+        arp: [164.81, 261.63, 329.63, 392.00, 523.25],
+        melody: [
+          { freq: 587.33, offset: 0.3, dur: 1.3 },  // D5
+          { freq: 523.25, offset: 1.8, dur: 1.6 }   // C5
+        ]
+      },
+      {
+        // Dm7
+        arp: [146.83, 220.00, 261.63, 349.23, 440.00],
+        melody: [
+          { freq: 698.46, offset: 0.25, dur: 1.2 }, // F5
+          { freq: 659.25, offset: 1.55, dur: 1.0 }, // E5
+          { freq: 587.33, offset: 2.55, dur: 1.3 }  // D5
+        ]
+      },
+      {
+        // Bbmaj7 -> Csus4 warmth
+        arp: [116.54, 233.08, 293.66, 349.23, 440.00],
+        melody: [
+          { freq: 523.25, offset: 0.3, dur: 1.4 },  // C5
+          { freq: 440.00, offset: 1.85, dur: 1.8 }  // A4
+        ]
+      }
+    ];
+    let barStep = 0;
+
+    function playPianoNote(freq, startTime, duration, peakGain) {
+      if (!audioCtx || !isMusicPlaying) return;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      // Warm layered sine + soft triangle for felt-piano timbre
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, startTime);
+      osc2.type = "triangle";
+      osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.setValueAtTime(0.14, startTime);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1150, startTime);
+      filter.frequency.exponentialRampToValueAtTime(420, startTime + duration);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.045);
+      gain.gain.exponentialRampToValueAtTime(peakGain * 0.45, startTime + duration * 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(startTime);
+      osc2.start(startTime);
+      osc1.stop(startTime + duration + 0.05);
+      osc2.stop(startTime + duration + 0.05);
+    }
+
+    function playSweetMomentBar(bar) {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+      bar.arp.forEach((freq, idx) => {
+        playPianoNote(freq, now + idx * 0.22, 3.2 - idx * 0.2, 0.075);
+      });
+      bar.melody.forEach((note) => {
+        playPianoNote(note.freq, now + note.offset, note.dur, 0.095);
+      });
+    }
+
+    // Crisp, tactile mechanical typewriter keystroke sound
+    function playTypewriterClick(ch) {
+      if (userMutedManually) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const isSpace = ch === " ";
+
+        // Short filtered noise burst for mechanical key click
+        const bufferSize = Math.floor(audioCtx.sampleRate * (isSpace ? 0.028 : 0.018));
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(
+          isSpace ? 950 : 2100 + Math.random() * 700,
+          now
+        );
+        filter.Q.setValueAtTime(isSpace ? 1.4 : 2.2, now);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(isSpace ? 0.045 : 0.07 + Math.random() * 0.025, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isSpace ? 0.028 : 0.018));
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        noise.start(now);
+      } catch (err) {
+        // Ignore if audio context is unavailable
+      }
+    }
+
+    function startMusic() {
+      if (isMusicPlaying) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isMusicPlaying = true;
+        audioIcon.textContent = "volume_up";
+        audioLabel.textContent = "Sweet Moment";
+        playSweetMomentBar(SWEET_MOMENT_BARS[barStep % SWEET_MOMENT_BARS.length]);
+        barStep++;
+        chordInterval = setInterval(() => {
+          playSweetMomentBar(SWEET_MOMENT_BARS[barStep % SWEET_MOMENT_BARS.length]);
+          barStep++;
+        }, 3800);
+      } catch (err) {
+        // Graceful fallback if audio context is blocked
+      }
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(chordInterval);
+      audioIcon.textContent = "volume_off";
+      audioLabel.textContent = "Music Off";
+    }
+
+    function toggleMusic() {
+      if (!isMusicPlaying) {
+        userMutedManually = false;
+        startMusic();
+      } else {
+        userMutedManually = true;
+        stopMusic();
+      }
+    }
+
+    audioToggleBtn.addEventListener("click", toggleMusic);
+
+    /* ==========================================================================
+       INITIALIZATION: BUILD DOTS & BLURRED COLLAGE
+       ========================================================================== */
+    function initUI() {
+      // Build bottom navigation dots
+      navDots.innerHTML = "";
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "nav-dot";
+        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        dot.addEventListener("click", () => goToSlide(i));
+        navDots.appendChild(dot);
+      }
+
+      // Build blurred collage for Slide 7 from the 6 photos
+      blurredCollage.innerHTML = "";
+      SLIDES.forEach((slide) => {
+        const img = document.createElement("img");
+        img.src = slide.image;
+        img.alt = "";
+        blurredCollage.appendChild(img);
+      });
+    }
+
+    /* ==========================================================================
+       TYPEWRITER ENGINE (35-45ms/char + 300ms pause at commas & periods)
+       ========================================================================== */
+    function clearTypewriterTimers() {
+      if (typingTimer) {
+        clearTimeout(typingTimer);
+        typingTimer = null;
+      }
+      if (typingDelayTimer) {
+        clearTimeout(typingDelayTimer);
+        typingDelayTimer = null;
+      }
+      isTyping = false;
+      skipHandler = null;
+    }
+
+    function typeText({
+      text,
+      targetEl,
+      cursorEl,
+      onComplete
+    }) {
+      let charIndex = 0;
+      targetEl.textContent = "";
+      if (cursorEl) {
+        cursorEl.classList.remove("is-done");
+      }
+      isTyping = true;
+
+      function step() {
+        if (charIndex < text.length) {
+          const ch = text.charAt(charIndex);
+          targetEl.textContent += ch;
+          playTypewriterClick(ch);
+          charIndex++;
+
+          // Pause 300ms at commas and periods; otherwise 35-45ms natural speed
+          let delay = 35 + Math.floor(Math.random() * 11);
+          if (ch === "," || ch === ".") {
+            delay = 300;
+          }
+          typingTimer = setTimeout(step, delay);
+        } else {
+          isTyping = false;
+          if (cursorEl) {
+            cursorEl.classList.add("is-done");
+          }
+          if (onComplete) onComplete();
+        }
+      }
+
+      step();
+    }
+
+    /* ==========================================================================
+       RENDER SLIDE (1-6 or Final Slide 7)
+       ========================================================================== */
+    function updateChrome() {
+      const displayNum = String(currentIndex + 1).padStart(2, "0");
+      const totalNum = String(TOTAL_SLIDES).padStart(2, "0");
+      slideCounter.textContent = `${displayNum} / ${totalNum}`;
+
+      slideChapterName.textContent =
+        currentIndex < SLIDES.length ? SLIDES[currentIndex].chapter : "New Chapter";
+
+      const progressPct = ((currentIndex + 1) / TOTAL_SLIDES) * 100;
+      progressFill.style.width = `${progressPct}%`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === TOTAL_SLIDES - 1;
+
+      const dots = navDots.querySelectorAll(".nav-dot");
+      dots.forEach((d, idx) => {
+        d.classList.toggle("is-active", idx === currentIndex);
+      });
+    }
+
+    function renderPhotoSlide(index) {
+      const slide = SLIDES[index];
+      proposalSlideView.hidden = true;
+      photoSlideView.hidden = false;
+
+      // Update image & alt
+      photoImg.src = slide.image;
+      photoImg.alt = slide.alt;
+
+      // Reset & replay unique entrance animation (0.8s-1.0s)
+      photoFrame.className = "photo-frame";
+      void photoFrame.offsetWidth; // Force reflow so CSS keyframe replays cleanly
+      photoFrame.classList.add(slide.animationClass);
+
+      // Reset caption box
+      captionTyped.textContent = "";
+      captionCursor.classList.remove("is-done");
+      skipCaptionBtn.classList.remove("is-hidden");
+
+      const finishCaptionImmediately = () => {
+        clearTypewriterTimers();
+        captionTyped.textContent = slide.caption;
+        captionCursor.classList.add("is-done");
+        skipCaptionBtn.classList.add("is-hidden");
+      };
+      skipHandler = finishCaptionImmediately;
+
+      // Start typewriter 0.4s after image entrance begins
+      typingDelayTimer = setTimeout(() => {
+        typeText({
+          text: slide.caption,
+          targetEl: captionTyped,
+          cursorEl: captionCursor,
+          onComplete: () => {
+            skipCaptionBtn.classList.add("is-hidden");
+          }
+        });
+      }, 400);
+    }
+
+    function renderProposalSlide() {
+      photoSlideView.hidden = true;
+      proposalSlideView.hidden = false;
+
+      // Reset letter, buttons, and response card
+      letterParagraphsEl.innerHTML = "";
+      proposalActions.classList.remove("is-visible");
+      responseCard.hidden = true;
+      skipLetterBtn.classList.remove("is-hidden");
+
+      const paraElements = PROPOSAL_PARAGRAPHS.map((item) => {
+        const p = document.createElement("p");
+        p.className = item.isQuestion ? "letter-para letter-question" : "letter-para";
+        const span = document.createElement("span");
+        const cursor = document.createElement("span");
+        cursor.className = "typewriter-cursor";
+        cursor.textContent = "|";
+        cursor.hidden = true;
+        p.appendChild(span);
+        p.appendChild(cursor);
+        letterParagraphsEl.appendChild(p);
+        return { p, span, cursor, text: item.text };
+      });
+
+      const revealAllImmediately = () => {
+        clearTypewriterTimers();
+        paraElements.forEach(({ span, cursor, text }) => {
+          span.textContent = text;
+          cursor.hidden = true;
+          cursor.classList.add("is-done");
+        });
+        skipLetterBtn.classList.add("is-hidden");
+        proposalActions.classList.add("is-visible");
+      };
+      skipHandler = revealAllImmediately;
+
+      // Type paragraph by paragraph
+      let pIdx = 0;
+      function typeNextParagraph() {
+        if (pIdx >= paraElements.length) {
+          skipLetterBtn.classList.add("is-hidden");
+          proposalActions.classList.add("is-visible");
+          return;
+        }
+        const current = paraElements[pIdx];
+        current.cursor.hidden = false;
+
+        typeText({
+          text: current.text,
+          targetEl: current.span,
+          cursorEl: current.cursor,
+          onComplete: () => {
+            current.cursor.hidden = true;
+            pIdx++;
+            typingDelayTimer = setTimeout(typeNextParagraph, 260);
+          }
+        });
+      }
+
+      // Slight 0.4s settle before starting the letter
+      typingDelayTimer = setTimeout(typeNextParagraph, 400);
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= TOTAL_SLIDES) return;
+      clearTypewriterTimers();
+      currentIndex = index;
+      updateChrome();
+
+      if (currentIndex < SLIDES.length) {
+        renderPhotoSlide(currentIndex);
+      } else {
+        renderProposalSlide();
+      }
+    }
+
+    /* ==========================================================================
+       SKIP TYPING HANDLERS
+       ========================================================================== */
+    captionBox.addEventListener("click", () => {
+      if (skipHandler) skipHandler();
+    });
+    skipCaptionBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (skipHandler) skipHandler();
+    });
+
+    letterCard.addEventListener("click", () => {
+      if (skipHandler) skipHandler();
+    });
+    skipLetterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (skipHandler) skipHandler();
+    });
+
+    /* ==========================================================================
+       PROPOSAL BUTTON INTERACTIONS & FLOATING HEART/CONFETTI BURST
+       ========================================================================== */
+    function triggerHeartConfettiBurst() {
+      celebrationCanvas.hidden = false;
+      const ctx = celebrationCanvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      celebrationCanvas.width = window.innerWidth * dpr;
+      celebrationCanvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+
+      const colors = ["#C87D6B", "#E2A396", "#D99B82", "#F0C9B8", "#B46957"];
+      const particles = Array.from({ length: 65 }, () => {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+        const speed = 5 + Math.random() * 7;
+        return {
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 120,
+          y: window.innerHeight * 0.65,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: Math.random() > 0.35,
+          rotation: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.12,
+          alpha: 1
+        };
+      });
+
+      function drawHeart(x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.55;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.4, s * 0.55, 0, s * 1.35);
+        ctx.bezierCurveTo(s * 1.4, s * 0.55, s, -s * 0.4, 0, s * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let alive = false;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14; // gentle gravity
+          p.vx *= 0.99;
+          p.rotation += p.vr;
+          if (frame > 50) p.alpha -= 0.015;
+
+          if (p.alpha > 0 && p.y < window.innerHeight + 40) {
+            alive = true;
+            if (p.isHeart) {
+              drawHeart(p.x, p.y, p.size, p.rotation, p.color, Math.max(0, p.alpha));
+            } else {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation);
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+              ctx.restore();
+            }
+          }
+        });
+
+        frame++;
+        if (alive && frame < 180) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          celebrationCanvas.hidden = true;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    btnYesChapter.addEventListener("click", () => {
+      triggerHeartConfettiBurst();
+      responseCardText.textContent =
+        "You just made me the happiest person. Let's make this chapter our best one yet.";
+      responseCard.hidden = false;
+    });
+
+    /* ==========================================================================
+       NAVIGATION: START, ARROWS, KEYBOARD & MOBILE TOUCH SWIPE
+       ========================================================================== */
+    function startStory() {
+      if (hasStarted) return;
+      hasStarted = true;
+      introScreen.hidden = true;
+      slideshowStage.hidden = false;
+      slideMeta.style.visibility = "visible";
+      navFooter.style.visibility = "visible";
+      if (!userMutedManually) {
+        startMusic();
+      }
+      goToSlide(0);
+    }
+
+    openStoryBtn.addEventListener("click", startStory);
+    prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (!hasStarted) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          startStory();
+        }
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        goToSlide(currentIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        goToSlide(currentIndex - 1);
+      }
+    });
+
+    // Touch-swipe gestures for mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    slideshowStage.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    slideshowStage.addEventListener(
+      "touchend",
+      (e) => {
+        if (!hasStarted) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) {
+            goToSlide(currentIndex + 1);
+          } else {
+            goToSlide(currentIndex - 1);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Initialize UI on load
+    initUI();
+  </script>
+
+
+</body></html>
