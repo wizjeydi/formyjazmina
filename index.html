@@ -1858,6 +1858,23 @@
 
     const TOTAL_SLIDES = SLIDES.length + 1; // 6 photo slides + 1 final proposal slide
 
+    function photoFallback(index) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#F4DDD4"/>
+              <stop offset="1" stop-color="#C87D6B"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="1200" fill="url(#g)"/>
+          <circle cx="450" cy="500" r="170" fill="#FFF" opacity=".22"/>
+          <path d="M450 690C330 590 285 520 285 435c0-92 66-150 165-150 58 0 102 27 130 70 28-43 72-70 130-70 99 0 165 58 165 150 0 85-45 155-165 255l-130 115z" fill="#FFF" opacity=".82"/>
+          <text x="450" y="970" text-anchor="middle" fill="#FFF" font-family="Georgia, serif" font-size="46">Our Memory ${index + 1}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
     /* ==========================================================================
        DOM REFERENCES
        ========================================================================== */
@@ -2103,10 +2120,14 @@
 
       // Build blurred collage for Slide 7 from the 6 photos
       blurredCollage.innerHTML = "";
-      SLIDES.forEach((slide) => {
+      SLIDES.forEach((slide, index) => {
         const img = document.createElement("img");
         img.src = slide.image;
         img.alt = "";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = photoFallback(index);
+        };
         blurredCollage.appendChild(img);
       });
     }
@@ -2194,6 +2215,10 @@
       photoSlideView.hidden = false;
 
       // Update image & alt
+      photoImg.onerror = () => {
+        photoImg.onerror = null;
+        photoImg.src = photoFallback(index);
+      };
       photoImg.src = slide.image;
       photoImg.alt = slide.alt;
 
