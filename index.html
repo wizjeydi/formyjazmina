@@ -221,6 +221,28 @@
       color: var(--accent-terracotta);
     }
 
+    .typewriter-volume {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 44, 44, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--accent-terracotta);
+    }
+
+    .typewriter-volume .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .typewriter-volume input {
+      width: 72px;
+      accent-color: var(--accent-terracotta);
+      cursor: pointer;
+    }
+
     /* ==========================================================================
        4. INTRO SCREEN (&#34;Before you scroll...&#34;)
        ========================================================================== */
@@ -833,6 +855,9 @@
       }
       .nav-btn {
         padding: 10px 12px;
+      }
+      .typewriter-volume input {
+        width: 58px;
       }
     }
   ">
@@ -1674,10 +1699,16 @@
         <span class="slide-chapter-name" id="slideChapterName">The Beginning</span>
       </div>
 
-      <button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="Toggle background music">
-        <span class="material-symbols-outlined" id="audioIcon">volume_off</span>
-        <span id="audioLabel">Music Off</span>
-      </button>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <label class="typewriter-volume" aria-label="Typewriter sound volume">
+          <span class="material-symbols-outlined">keyboard</span>
+          <input type="range" id="typewriterVolume" min="0" max="100" value="35" aria-label="Typewriter sound volume">
+        </label>
+        <button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="Toggle background music">
+          <span class="material-symbols-outlined" id="audioIcon">volume_off</span>
+          <span id="audioLabel">Music Off</span>
+        </button>
+      </div>
     </header>
 
     <!-- ======================================================================
@@ -1922,6 +1953,7 @@
     let typingDelayTimer = null;
     let isTyping = false;
     let skipHandler = null;
+    let typewriterVolume = 0.35;
 
     /* ==========================================================================
        BACKGROUND MUSIC
@@ -2053,7 +2085,8 @@
         filter.Q.setValueAtTime(isSpace ? 1.4 : 2.2, now);
 
         const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(isSpace ? 0.045 : 0.07 + Math.random() * 0.025, now);
+        const volume = typewriterVolume * (isSpace ? 0.045 : 0.07 + Math.random() * 0.025);
+        gain.gain.setValueAtTime(volume, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + (isSpace ? 0.028 : 0.018));
 
         noise.connect(filter);
@@ -2098,6 +2131,10 @@
     }
 
     audioToggleBtn.addEventListener("click", toggleMusic);
+
+    document.getElementById("typewriterVolume").addEventListener("input", (event) => {
+      typewriterVolume = Number(event.target.value) / 100;
+    });
 
     /* ==========================================================================
        INITIALIZATION: BUILD DOTS & BLURRED COLLAGE
