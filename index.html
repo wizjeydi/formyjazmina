@@ -1674,7 +1674,7 @@
         <span class="slide-chapter-name" id="slideChapterName">The Beginning</span>
       </div>
 
-      <button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="Toggle background piano music">
+      <button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="Toggle background music">
         <span class="material-symbols-outlined" id="audioIcon">volume_off</span>
         <span id="audioLabel">Music Off</span>
       </button>
@@ -1699,7 +1699,7 @@
         </button>
         <p class="intro-audio-note">
           <span class="material-symbols-outlined" style="font-size: 15px; color: var(--accent-terracotta);">music_note</span>
-          <span>Tap the sound toggle above anytime for soft piano</span>
+          <span>Tap the sound toggle above anytime for music</span>
         </p>
       </section>
     </main>
@@ -1924,12 +1924,14 @@
     let skipHandler = null;
 
     /* ==========================================================================
-       "SWEET MOMENT" ROMANTIC PIANO BACKGROUND MUSIC (Web Audio API)
+       BACKGROUND MUSIC
        ========================================================================== */
+    const backgroundMusic = new Audio("./Burnout by Sugarfree (Cover) - David La Sol.mp3");
+    backgroundMusic.loop = true;
+    backgroundMusic.preload = "auto";
     let audioCtx = null;
     let isMusicPlaying = false;
     let userMutedManually = false;
-    let chordInterval = null;
 
     // Tender F-major / D-minor romantic ballad progression (4 bars)
     const SWEET_MOMENT_BARS = [
@@ -2066,27 +2068,20 @@
 
     function startMusic() {
       if (isMusicPlaying) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+      backgroundMusic.play().then(() => {
         isMusicPlaying = true;
         audioIcon.textContent = "volume_up";
-        audioLabel.textContent = "Sweet Moment";
-        playSweetMomentBar(SWEET_MOMENT_BARS[barStep % SWEET_MOMENT_BARS.length]);
-        barStep++;
-        chordInterval = setInterval(() => {
-          playSweetMomentBar(SWEET_MOMENT_BARS[barStep % SWEET_MOMENT_BARS.length]);
-          barStep++;
-        }, 3800);
-      } catch (err) {
-        // Graceful fallback if audio context is blocked
-      }
+        audioLabel.textContent = "Burnout";
+      }).catch(() => {
+        isMusicPlaying = false;
+        audioIcon.textContent = "volume_off";
+        audioLabel.textContent = "Music Off";
+      });
     }
 
     function stopMusic() {
       isMusicPlaying = false;
-      clearInterval(chordInterval);
+      backgroundMusic.pause();
       audioIcon.textContent = "volume_off";
       audioLabel.textContent = "Music Off";
     }
